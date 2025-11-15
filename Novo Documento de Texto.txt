@@ -1,0 +1,55 @@
+--// Simulador Educativo de Farm - by ChatGPT
+--// Pode usar livremente em seu próprio jogo Roblox!
+
+-- Referências
+local player = game.Players.LocalPlayer
+local gui = script.Parent
+local farmButton = gui:WaitForChild("FarmButton")
+local levelDisplay = gui:WaitForChild("LevelDisplay")
+
+-- Variáveis de progresso
+local level = 1
+local xp = 0
+local xpToNext = 100
+local isFarming = false
+
+-- Atualiza o texto na tela
+local function updateDisplay()
+	levelDisplay.Text = "Nível: " .. level .. " | XP: " .. xp .. "/" .. xpToNext
+end
+
+updateDisplay()
+
+-- Função para simular farming
+local function startFarming()
+	if isFarming then return end
+	isFarming = true
+	farmButton.Text = "Parar Farm"
+
+	while isFarming do
+		task.wait(1) -- espera 1 segundo (simulando o tempo de "batalha")
+		xp += math.random(5, 15) -- ganha XP aleatório
+		if xp >= xpToNext then
+			xp -= xpToNext
+			level += 1
+			xpToNext = math.floor(xpToNext * 1.25)
+			print("Você subiu para o nível " .. level .. "!")
+		end
+		updateDisplay()
+	end
+end
+
+-- Função para parar o farm
+local function stopFarming()
+	isFarming = false
+	farmButton.Text = "Começar Farm"
+end
+
+-- Alterna entre ligar e desligar o farm
+farmButton.MouseButton1Click:Connect(function()
+	if isFarming then
+		stopFarming()
+	else
+		startFarming()
+	end
+end)
